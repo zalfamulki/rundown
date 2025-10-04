@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Year Anniversary Celebration</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        .header-art {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        .peach-flower, .love-ribbon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .peach-flower:hover, .love-ribbon:hover {
+            transform: scale(1.08) rotate(-2deg);
+        }
+        .tiny-heart {
+            font-size: 1.3rem;
+            color: #ffbfae;
+            vertical-align: middle;
+            margin: 0 0.3rem;
+            animation: heartBeat 1.5s infinite;
+        }
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1);}
+            20% { transform: scale(1.2);}
+            40% { transform: scale(1);}
+        }
+        .header-title {
+            text-align: center;
+        }
+        .header-subtitle {
+            font-size: 1rem;
+            color: #ff8c6b;
+        }
+        .header-desc {
+            text-align: center;
+            margin: 0.5rem 0;
+        }
+        .header-love-quote {
+            font-style: italic;
+            text-align: center;
+            color: #ff8c6b;
+            margin-bottom: 1rem;
+        }
+        .peach-icon {
+            font-size: 1.5rem;
+        }
+        .confetti {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            background: radial-gradient(circle, #ffeb3b 20%, transparent 20%),
+                        radial-gradient(circle, #ffeb3b 20%, transparent 20%),
+                        radial-gradient(circle, #ffeb3b 20%, transparent 20%);
+            background-position: 0 0, 100% 100%, 100% 0;
+            background-size: 50% 50%;
+            animation: confetti-fall 1.5s infinite;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+        .music-disc-container {
+            position: relative;
+            display: inline-block;
+            width: 3.5rem;
+            height: 3.5rem;
+            margin: 0 auto;
+        }
+        .music-disc {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ffbfae, #ff8c6b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+        .music-disc:hover {
+            transform: rotate(15deg);
+        }
+        .music-label {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff 30%, transparent 30%),
+                        radial-gradient(circle, #fff 30%, transparent 30%);
+            background-position: 0 0, 100% 100%;
+            background-size: 50% 50%;
+        }
+        .music-heart {
+            position: absolute;
+            font-size: 1.2rem;
+            color: #ff6b81;
+            animation: beat 1.5s infinite;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1);}
+            20% { transform: scale(1.2);}
+            40% { transform: scale(1);}
+        }
+        .music-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            outline: none;
+        }
+        #playIcon, #pauseIcon {
+            fill: #fff;
+        }
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255, 236, 224, 0.95);
+            padding: 0.5rem 1.2rem 0.5rem 0.7rem;
+            border-radius: 0 0 18px 0;
+            box-shadow: 0 2px 8px #ffbfae33;
+            align-items: center;
+        }
+        .nav-link {
+            font-family: 'Quicksand', Arial, sans-serif;
+            color: #ff8c6b;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.05rem;
+            padding: 0.3rem 0.9rem;
+            border-radius: 12px;
+            transition: background 0.18s, color 0.18s;
+        }
+        .nav-link:hover, .nav-link.active {
+            background: #ffbfae;
+            color: #fff;
+        }
+        header {
+            margin-top: 2.5rem;
+        }
+        .romantic-bg-decor {
+            pointer-events: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 0;
+            overflow: hidden;
+            display: none;
+        }
+        @media (min-width: 900px) {
+            .romantic-bg-decor { display: block; }
+        }
+
+        /* Hearts */
+        .decor-heart {
+            position: absolute;
+            font-size: 2.7rem;
+            color: #fff;
+            opacity: 0.18;
+            text-shadow: 0 2px 16px #ffbfae, 0 0 24px #ff8c6b;
+            animation: floatHeart 8s infinite alternate;
+        }
+        .decor-heart1 { left: 2vw; top: 8vh; font-size: 3.2rem; animation-delay: 0s;}
+        .decor-heart2 { right: 3vw; top: 18vh; font-size: 2.5rem; animation-delay: 2s;}
+        .decor-heart3 { left: 4vw; bottom: 12vh; font-size: 2.8rem; animation-delay: 1s;}
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) scale(1);}
+            100% { transform: translateY(-20px) scale(1.08);}
+        }
+
+        /* Flowers */
+        .decor-flower {
+            position: absolute;
+            font-size: 2.2rem;
+            color: #ffd6c1;
+            opacity: 0.13;
+            filter: blur(0.5px);
+            animation: floatFlower 10s infinite alternate;
+        }
+        .decor-flower1 { right: 2vw; bottom: 7vh; font-size: 2.7rem; animation-delay: 0.5s;}
+        .decor-flower2 { left: 7vw; bottom: 3vh; font-size: 2.1rem; animation-delay: 1.5s;}
+        .decor-flower3 { right: 6vw; top: 6vh; font-size: 2.4rem; animation-delay: 2.5s;}
+
+        @keyframes floatFlower {
+            0% { transform: translateY(0) scale(1);}
+            100% { transform: translateY(18px) scale(1.07);}
+        }
+
+        /* Dots */
+        .decor-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffbfae 60%, #ffd6c1 100%);
+            opacity: 0.13;
+            animation: floatDot 12s infinite alternate;
+        }
+        .decor-dot1 { width: 32px; height: 32px; left: 10vw; top: 50vh; animation-delay: 0s;}
+        .decor-dot2 { width: 22px; height: 22px; right: 8vw; bottom: 20vh; animation-delay: 2s;}
+        .decor-dot3 { width: 18px; height: 18px; left: 6vw; bottom: 10vh; animation-delay: 1s;}
+
+        @keyframes floatDot {
+            0% { transform: scale(1);}
+            100% { transform: scale(1.15);}
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-navbar">
+        <a href="index.html" class="nav-link nav-home active">Home</a>
+        <a href="album.html" class="nav-link nav-album">Album</a>
+    </nav>
+    <header>
+        <div class="header-art">
+            <!-- SVG peach blossom left -->
+            <span class="peach-blossom">
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+                    <ellipse cx="19" cy="19" rx="10" ry="16" fill="#ffd6c1"/>
+                    <ellipse cx="13" cy="15" rx="5" ry="8" fill="#ffe5d9"/>
+                    <ellipse cx="25" cy="15" rx="5" ry="8" fill="#ffe5d9"/>
+                    <circle cx="19" cy="19" r="3" fill="#ffbfae"/>
+                    <ellipse cx="19" cy="29" rx="4" ry="2" fill="#ffbfae" opacity="0.7"/>
+                    <ellipse cx="8" cy="30" rx="3" ry="1.5" fill="#b7e4c7" opacity="0.7" transform="rotate(-20 8 30)"/>
+                </svg>
+            </span>
+            <div class="header-title">
+                <h1>Our Anniversary <span class="tiny-heart">❤</span></h1>
+                <div class="header-subtitle">One Year, One Beautiful Journey</div>
+                <div class="anniv-date">October 6<sup>th</sup>, 2024</div>
+            </div>
+            <!-- SVG peach blossom right -->
+            <span class="peach-blossom">
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+                    <ellipse cx="19" cy="19" rx="10" ry="16" fill="#ffd6c1"/>
+                    <ellipse cx="13" cy="15" rx="5" ry="8" fill="#ffe5d9"/>
+                    <ellipse cx="25" cy="15" rx="5" ry="8" fill="#ffe5d9"/>
+                    <circle cx="19" cy="19" r="3" fill="#ffbfae"/>
+                    <ellipse cx="19" cy="29" rx="4" ry="2" fill="#ffbfae" opacity="0.7"/>
+                    <ellipse cx="30" cy="30" rx="3" ry="1.5" fill="#b7e4c7" opacity="0.7" transform="rotate(20 30 30)"/>
+                </svg>
+            </span>
+        </div>
+        <div class="header-curve"></div>
+        <p class="header-desc">Celebrating a year filled with love, laughter, and memories.</p>
+        <div class="header-love-quote">
+            “With you, every moment becomes a cherished memory.”
+        </div>
+        <div class="header-music">
+            <button class="simple-music-btn" id="musicPlayBtn" aria-label="Play/Pause">
+                <span id="musicIcon">
+                    <!-- SVG Play Icon -->
+                    <svg id="playSvg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="14" r="14" fill="#ffbfae"/>
+                        <polygon points="11,8 21,14 11,20" fill="#fff"/>
+                    </svg>
+                    <!-- SVG Pause Icon (hidden by default) -->
+                    <svg id="pauseSvg" width="28" height="28" viewBox="0 0 28 28" fill="none" style="display:none;">
+                        <circle cx="14" cy="14" r="14" fill="#ffbfae"/>
+                        <rect x="10" y="8" width="3" height="12" rx="1.5" fill="#fff"/>
+                        <rect x="15" y="8" width="3" height="12" rx="1.5" fill="#fff"/>
+                    </svg>
+                </span>
+                <span id="musicText">Play Song</span>
+            </button>
+            <span class="music-title">No. 1 Party Anthem – Arctic Monkeys</span>
+            <audio id="annivMusic">
+                <source src="no1.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </header>
+    <div class="romantic-bg-decor">
+        <span class="decor-heart decor-heart1">❤</span>
+        <span class="decor-heart decor-heart2">❤</span>
+        <span class="decor-heart decor-heart3">❤</span>
+        <span class="decor-flower decor-flower1">🌸</span>
+        <span class="decor-flower decor-flower2">🌸</span>
+        <span class="decor-flower decor-flower3">🌸</span>
+        <span class="decor-dot decor-dot1"></span>
+        <span class="decor-dot decor-dot2"></span>
+        <span class="decor-dot decor-dot3"></span>
+    </div>
+    <main>
+        <section id="rundown">
+            <h2 style="justify-content: center;">
+                <span class="love-icon" aria-hidden="true">❤</span>
+                Rundown Acara
+                <span class="love-icon" aria-hidden="true">❤</span>
+                <span class="confetti"></span>
+            </h2>
+            <div id="rundown-progress">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="rundown-item" class="rundown-card">
+                <div style="font-size:1.1rem;color:#ff8c6b;">
+                    Selamat datang di acara anniversary kita!<br>
+                    Yuk, mulai perjalanan kenangan manis ini bersama-sama 💖
+                </div>
+            </div>
+            <div id="love-quote"></div>
+            <div style="display:flex;gap:1rem;justify-content:center;">
+                <button id="prevBtn">Kembali</button>
+                <button id="nextBtn">Lanjut</button>
+            </div>
+        </section>
+        <section id="memories">
+            <h2>Memorable Moments</h2>
+            <p>Bagikan momen favoritmu selama setahun ini!</p>
+            <button id="shareButton">Share Your Memory</button>
+            <button id="viewAlbumBtn">Lihat Album Kenangan</button>
+            <div id="memoryList"></div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Anniversary Celebration. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+const music = document.getElementById('annivMusic');
+const playBtn = document.getElementById('musicPlayBtn');
+const playSvg = document.getElementById('playSvg');
+const pauseSvg = document.getElementById('pauseSvg');
+const musicText = document.getElementById('musicText');
+
+playBtn.onclick = function() {
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+};
+
+music.addEventListener('play', () => {
+    playSvg.style.display = 'none';
+    pauseSvg.style.display = '';
+    musicText.textContent = 'Pause Song';
+});
+music.addEventListener('pause', () => {
+    playSvg.style.display = '';
+    pauseSvg.style.display = 'none';
+    musicText.textContent = 'Play Song';
+});
+
+document.getElementById('viewAlbumBtn').onclick = function() {
+    window.location.href = 'album.html';
+};
+    </script>
+</body>
+</html>

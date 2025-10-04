@@ -1,0 +1,673 @@
+body {
+    font-family: 'Quicksand', Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe5d9 0%, #ffbfae 100%);
+    color: #6d4c41;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(135deg, #ffd6c1 60%, #ffe5d9 100%);
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem 1rem;
+    border-radius: 0 0 40px 40px;
+    box-shadow: 0 2px 12px #ffbfae55;
+    position: relative;
+    overflow: hidden;
+}
+
+.header-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+    animation: fadeIn 1.2s;
+}
+
+.peach-blossom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: blossomFloat 3s ease-in-out infinite alternate;
+}
+.peach-blossom:nth-child(1) { animation-delay: 0s; }
+.peach-blossom:nth-child(3) { animation-delay: 1.5s; }
+
+@keyframes blossomFloat {
+    0% { transform: translateY(0);}
+    100% { transform: translateY(-8px);}
+}
+
+.header-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header h1 {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffbfae 10%, #ff8c6b 60%, #ffd6c1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #ff8c6b;
+    font-size: 2.7rem;
+    margin: 0;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 12px #fff7f0cc, 0 1px 0 #fff;
+    transition: font-size 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header-subtitle {
+    font-family: 'Quicksand', Arial, sans-serif;
+    font-size: 1.1rem;
+    color: #ff8c6b;
+    margin-top: 0.2rem;
+    letter-spacing: 1px;
+    background: #ffe5d9cc;
+    border-radius: 12px;
+    padding: 0.2rem 1rem;
+    box-shadow: 0 1px 6px #ffbfae33;
+}
+
+.tiny-heart {
+    font-size: 1.3rem;
+    color: #ffbfae;
+    vertical-align: middle;
+    margin: 0 0.3rem;
+    animation: heartBeat 1.5s infinite;
+}
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1);}
+    20% { transform: scale(1.2);}
+    40% { transform: scale(1);}
+}
+
+.header-desc {
+    font-family: 'Quicksand', Arial, sans-serif;
+    color: #a67c52;
+    font-size: 1.15rem;
+    margin-top: 0.7rem;
+    margin-bottom: 0;
+    letter-spacing: 0.5px;
+}
+
+.header-love-quote {
+    font-family: 'Dancing Script', cursive;
+    color: #ff8c6b;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    background: #fff7f0cc;
+    border-radius: 14px;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 8px #ffbfae22;
+}
+
+main {
+    max-width: 500px;
+    margin: 2rem auto;
+    background: #fff7f0cc;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px #ffbfae44;
+    padding: 2rem 1.5rem;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+#rundown h2, #memories h2 {
+    color: #ff8c6b;
+    margin-bottom: 1rem;
+}
+
+#rundown h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    text-align: center;
+    font-family: 'Poppins', 'Quicksand', Arial, sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffbfae 10%, #ff8c6b 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #ff8c6b;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 8px #fff7f0cc;
+    position: relative;
+    padding: 0.5rem 0;
+    border-radius: 18px;
+    outline: 3px solid #ffbfae88;
+    outline-offset: 4px;
+    box-shadow: 0 6px 24px #ffbfae33;
+    transition: box-shadow 0.25s, outline-color 0.25s, transform 0.18s;
+    cursor: pointer;
+}
+
+#rundown h2:hover {
+    box-shadow: 0 8px 32px #ff8c6b55, 0 2px 8px #fff7f0cc;
+    outline-color: #ff8c6b;
+    transform: scale(1.03) rotate(-1deg);
+}
+
+#rundown h2::after {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 7px;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #ffbfae 10%, #ffd6c1 90%);
+    opacity: 0.7;
+    z-index: -1;
+}
+
+.peach-icon {
+    font-size: 1.7rem;
+    filter: drop-shadow(0 2px 4px #ffbfae88);
+    animation: peachBounce 2.5s infinite;
+    transition: transform 0.18s;
+}
+.peach-icon:first-child { animation-delay: 0s; }
+.peach-icon:last-child { animation-delay: 1.25s; }
+#rundown h2:hover .peach-icon {
+    transform: scale(1.15) rotate(-8deg);
+}
+
+@keyframes peachBounce {
+    0%, 100% { transform: translateY(0);}
+    50% { transform: translateY(-6px);}
+}
+
+#rundown-item {
+    font-size: 1.2rem;
+    background: #ffe5d9;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    min-height: 60px;
+    box-shadow: 0 2px 8px #ffbfae33;
+    text-align: center;
+}
+
+button {
+    background: #ffbfae;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+    box-shadow: 0 2px 8px #ffbfae33;
+}
+
+button:hover {
+    background: #ff8c6b;
+}
+
+#memoryList {
+    margin-top: 1rem;
+}
+
+.memory-item {
+    background: #fff7f0;
+    border-left: 5px solid #ffbfae;
+    margin-bottom: 0.7rem;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    color: #6d4c41;
+}
+
+#rundown-progress {
+    width: 100%;
+    background: #ffe5d9;
+    border-radius: 10px;
+    height: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: 0 1px 6px #ffbfae33;
+}
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffbfae 40%, #ff8c6b 100%);
+    border-radius: 10px;
+    transition: width 0.5s;
+}
+
+.rundown-card {
+    font-size: 1.25rem;
+    background: linear-gradient(120deg, #fff7f0 70%, #ffe5d9 100%);
+    border-radius: 18px;
+    padding: 1.5rem 1rem;
+    margin-bottom: 1rem;
+    min-height: 80px;
+    box-shadow: 0 4px 16px #ffbfae33;
+    text-align: center;
+    position: relative;
+    transition: box-shadow 0.3s, transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    opacity: 1;
+    animation: fadeIn 0.7s;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.rundown-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.2rem;
+    animation: popIn 0.7s;
+}
+@keyframes popIn {
+    from { transform: scale(0.7);}
+    to { transform: scale(1);}
+}
+
+#love-quote {
+    font-family: 'Dancing Script', cursive;
+    color: #ff8c6b;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    min-height: 30px;
+    text-align: center;
+    transition: color 0.3s;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    background: #ffd6c1;
+    color: #a67c52;
+    border-radius: 30px 30px 0 0;
+    margin-top: 2rem;
+    font-size: 0.95rem;
+}
+
+#photoGallery img {
+    transition: transform 0.2s;
+}
+#photoGallery img:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 4px 16px #ffbfae99;
+}
+
+.anniv-date {
+    font-family: 'Dancing Script', cursive;
+    color: #ff8c6b;
+    font-size: 1.15rem;
+    margin-top: 0.2rem;
+    margin-bottom: 0.3rem;
+    letter-spacing: 1px;
+}
+
+.header-music {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0.5rem 0 1rem 0;
+}
+
+.music-disc-container {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    position: relative;
+}
+
+.music-disc {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 60% 40%, #ffd6c1 60%, #ffbfae 100%);
+    box-shadow: 0 2px 12px #ffbfae55;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: discIdle 4s infinite alternate;
+    transition: box-shadow 0.2s;
+}
+.music-disc.playing {
+    animation: discSpin 2s linear infinite;
+    box-shadow: 0 0 24px #ff8c6b55;
+}
+@keyframes discSpin {
+    100% { transform: rotate(360deg);}
+}
+@keyframes discIdle {
+    0% { box-shadow: 0 2px 12px #ffbfae55;}
+    100% { box-shadow: 0 4px 24px #ffbfae99;}
+}
+.music-label {
+    width: 22px;
+    height: 22px;
+    background: radial-gradient(circle, #ff8c6b 60%, #fff7f0 100%);
+    border-radius: 50%;
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 1px 4px #ffbfae88;
+}
+.music-heart {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.1rem;
+    color: #fff7f0;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.music-btn {
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 0.2rem;
+    transition: transform 0.15s;
+}
+.music-btn:hover {
+    transform: scale(1.08);
+}
+.music-btn svg {
+    display: block;
+}
+
+audio#audioPlayer, audio#annivMusic {
+    display: none;
+}
+
+.simple-music-btn {
+    background: #ffbfae;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 0.6rem 1.2rem;
+    font-size: 1.1rem;
+    font-family: 'Quicksand', Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #ffbfae33;
+    transition: background 0.2s, transform 0.15s;
+}
+.simple-music-btn:hover {
+    background: #ff8c6b;
+    transform: scale(1.05);
+}
+#musicIcon svg {
+    vertical-align: middle;
+    transition: transform 0.2s;
+}
+.simple-music-btn:active #musicIcon svg {
+    transform: scale(1.15);
+}
+.music-title {
+    font-size: 1rem;
+    color: #ff8c6b;
+    font-family: 'Quicksand', Arial, sans-serif;
+    margin-left: 0.3rem;
+}
+
+/* Tombol Kembali & Lanjut lebih minimalis */
+#prevBtn, #nextBtn {
+    font-family: 'Poppins', 'Quicksand', Arial, sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(90deg, #ff8c6b 0%, #ffbfae 100%);
+    border: none;
+    border-radius: 14px;
+    padding: 0.45rem 1.2rem;
+    margin: 0 0.15rem;
+    box-shadow: 0 2px 8px #ffbfae33, 0 1px 4px #fff7f0cc;
+    cursor: pointer;
+    transition: 
+        background 0.18s,
+        transform 0.13s,
+        box-shadow 0.18s,
+        color 0.18s;
+    position: relative;
+    outline: none;
+    letter-spacing: 0.5px;
+    min-width: 80px;
+}
+
+#prevBtn:active, #nextBtn:active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow: 0 1px 4px #ffbfae22;
+}
+
+#prevBtn:hover, #nextBtn:hover {
+    background: linear-gradient(90deg, #ffbfae 0%, #ff8c6b 100%);
+    color: #fff7f0;
+    box-shadow: 0 4px 16px #ff8c6b33, 0 1px 4px #fff7f0cc;
+}
+
+#prevBtn::before, #nextBtn::before {
+    content: '';
+    position: absolute;
+    left: 6px; right: 6px; bottom: 5px;
+    height: 5px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #ffd6c1 10%, #ffbfae 90%);
+    opacity: 0.18;
+    z-index: 0;
+}
+
+#prevBtn:disabled, #nextBtn:disabled {
+    background: #ffe5d9;
+    color: #ffbfae;
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+/* Tombol Back to Home di album.html sama seperti tombol Kembali/Lanjut di index.html */
+.back-btn {
+    font-family: 'Poppins', 'Quicksand', Arial, sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(90deg, #ff8c6b 0%, #ffbfae 100%);
+    border: none;
+    border-radius: 14px;
+    padding: 0.45rem 1.2rem;
+    margin: 1.5rem auto 2rem auto;
+    box-shadow: 0 2px 8px #ffbfae33, 0 1px 4px #fff7f0cc;
+    cursor: pointer;
+    transition: 
+        background 0.18s,
+        transform 0.13s,
+        box-shadow 0.18s,
+        color 0.18s;
+    position: relative;
+    outline: none;
+    letter-spacing: 0.5px;
+    min-width: 80px;
+    display: block;
+}
+
+.back-btn:active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow: 0 1px 4px #ffbfae22;
+}
+
+.back-btn:hover {
+    background: linear-gradient(90deg, #ffbfae 0%, #ff8c6b 100%);
+    color: #fff7f0;
+    box-shadow: 0 4px 16px #ff8c6b33, 0 1px 4px #fff7f0cc;
+}
+
+.back-btn::before {
+    content: '';
+    position: absolute;
+    left: 6px; right: 6px; bottom: 5px;
+    height: 5px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #ffd6c1 10%, #ffbfae 90%);
+    opacity: 0.18;
+    z-index: 0;
+}
+
+/* Tombol Lihat Album Kenangan & Share Your Memory sama seperti tombol Kembali/Lanjut/Back */
+#viewAlbumBtn,
+#shareButton {
+    font-family: 'Poppins', 'Quicksand', Arial, sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(90deg, #ff8c6b 0%, #ffbfae 100%);
+    border: none;
+    border-radius: 14px;
+    padding: 0.45rem 1.2rem;
+    margin: 0.5rem 0.2rem 1.2rem 0;
+    box-shadow: 0 2px 8px #ffbfae33, 0 1px 4px #fff7f0cc;
+    cursor: pointer;
+    transition: 
+        background 0.18s,
+        transform 0.13s,
+        box-shadow 0.18s,
+        color 0.18s;
+    position: relative;
+    outline: none;
+    letter-spacing: 0.5px;
+    min-width: 80px;
+    display: inline-block;
+}
+
+#viewAlbumBtn:active,
+#shareButton:active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow: 0 1px 4px #ffbfae22;
+}
+
+#viewAlbumBtn:hover,
+#shareButton:hover {
+    background: linear-gradient(90deg, #ffbfae 0%, #ff8c6b 100%);
+    color: #fff7f0;
+    box-shadow: 0 4px 16px #ff8c6b33, 0 1px 4px #fff7f0cc;
+}
+
+#viewAlbumBtn::before,
+#shareButton::before {
+    content: '';
+    position: absolute;
+    left: 6px; right: 6px; bottom: 5px;
+    height: 5px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #ffd6c1 10%, #ffbfae 90%);
+    opacity: 0.18;
+    z-index: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    header {
+        padding: 1.5rem 0.5rem 1rem 0.5rem;
+        border-radius: 0 0 24px 24px;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+    main {
+        max-width: 98vw;
+        padding: 1rem 0.3rem;
+        border-radius: 14px;
+    }
+    .rundown-card, #rundown-item {
+        font-size: 1rem;
+        padding: 1rem 0.5rem;
+        min-height: 60px;
+        border-radius: 10px;
+    }
+    button, .back-btn {
+        font-size: 0.95rem;
+        padding: 0.6rem 1.1rem;
+        border-radius: 16px;
+    }
+    #rundown-progress {
+        height: 8px;
+        border-radius: 6px;
+    }
+    .album-photo {
+        width: 120px;
+        padding: 0.5rem;
+    }
+    .album-photo img {
+        width: 90px;
+        height: 90px;
+        border-radius: 8px;
+    }
+    .header-art {
+        gap: 0.6rem;
+    }
+    .peach-flower, .love-ribbon {
+        width: 32px !important;
+        height: 32px !important;
+    }
+    .tiny-heart {
+        font-size: 1rem;
+    }
+    #memoryList, .memory-item {
+        font-size: 0.95rem;
+    }
+}
+
+/* Optional: Prevent horizontal scroll */
+body {
+    overflow-x: hidden;
+}
+<script>
+const music = document.getElementById('annivMusic');
+const playBtn = document.getElementById('musicPlayBtn');
+const playSvg = document.getElementById('playSvg');
+const pauseSvg = document.getElementById('pauseSvg');
+const musicText = document.getElementById('musicText');
+
+playBtn.onclick = function() {
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+};
+
+music.addEventListener('play', () => {
+    playSvg.style.display = 'none';
+    pauseSvg.style.display = '';
+    musicText.textContent = 'Pause Song';
+});
+music.addEventListener('pause', () => {
+    playSvg.style.display = '';
+    pauseSvg.style.display = 'none';
+    musicText.textContent = 'Play Song';
+});
+</script>

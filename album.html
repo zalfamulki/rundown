@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories Album</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe5d9 0%, #ffbfae 100%);
+        }
+        .album-header {
+            text-align: center;
+            padding: 2.2rem 1rem 1.2rem 1rem;
+            background: linear-gradient(135deg, #ffd6c1 60%, #ffe5d9 100%);
+            border-radius: 0 0 36px 36px;
+            box-shadow: 0 2px 12px #ffbfae33;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .album-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.3rem;
+            background: linear-gradient(90deg, #ffbfae 10%, #ff8c6b 90%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: #ff8c6b;
+            margin: 0;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 12px #fff7f0cc;
+        }
+        .album-header .love {
+            font-size: 1.7rem;
+            color: #fff;
+            margin-bottom: 0.2rem;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .album-header p {
+            font-family: 'Quicksand', Arial, sans-serif;
+            color: #a67c52;
+            font-size: 1.08rem;
+            margin-top: 0.6rem;
+            margin-bottom: 0;
+            letter-spacing: 0.5px;
+        }
+        .album-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            justify-content: center;
+            max-width: 900px;
+            margin: 0 auto 2rem auto;
+        }
+        .album-photo {
+            background: #fff7f0cc;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px #ffbfae22;
+            padding: 1rem 1rem 0.7rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 170px;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .album-photo:hover {
+            box-shadow: 0 6px 24px #ffbfae55;
+            transform: translateY(-4px) scale(1.03);
+        }
+        .album-photo img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ffbfae33;
+            margin-bottom: 0.7rem;
+            border: 2px solid #ffd6c1;
+        }
+        .album-photo .caption {
+            font-family: 'Quicksand', Arial, sans-serif;
+            color: #ff8c6b;
+            font-size: 1rem;
+            text-align: center;
+            margin-top: 0.2rem;
+        }
+        .love-quote-album {
+            font-family: 'Dancing Script', cursive;
+            color: #ff8c6b;
+            font-size: 1.25rem;
+            text-align: center;
+            margin: 1.5rem 0 1.2rem 0;
+        }
+        .back-btn {
+            display: block;
+            margin: 0 auto 2rem auto;
+            background: #ffbfae;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 2px 8px #ffbfae33;
+        }
+        .back-btn:hover {
+            background: #ff8c6b;
+        }
+        @media (max-width: 600px) {
+            .album-header {
+                padding: 1.2rem 0.3rem 0.7rem 0.3rem;
+                border-radius: 0 0 18px 18px;
+            }
+            .album-header h1 {
+                font-size: 1.5rem;
+            }
+            .album-gallery {
+                gap: 10px;
+            }
+            .album-photo {
+                width: 98vw;
+                max-width: 220px;
+                padding: 0.7rem 0.5rem 0.5rem 0.5rem;
+            }
+            .album-photo img {
+                width: 90px;
+                height: 90px;
+            }
+        }
+        .lightbox {
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0; width: 100vw; height: 100vh;
+            background: rgba(40, 20, 20, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .lightbox-content {
+            background: #fff7f0;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px #ffbfae77;
+            padding: 1.2rem 1.2rem 0.8rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            max-width: 96vw;
+            max-height: 90vh;
+        }
+        .lightbox-content img {
+            max-width: 70vw;
+            max-height: 60vh;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #ffbfae44;
+            margin-bottom: 1rem;
+        }
+        #lightbox-caption {
+            font-family: 'Dancing Script', cursive;
+            color: #ff8c6b;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 0.7rem;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 0.6rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2.2rem;
+            color: #ff8c6b;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .lightbox-close:hover {
+            color: #ff4b2b;
+        }
+        @media (max-width: 600px) {
+            .lightbox-content img {
+                max-width: 90vw;
+                max-height: 40vh;
+            }
+        }
+        /* Header styles */
+        .header-art {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .peach-blossom {
+            display: inline-block;
+            width: 38px;
+            height: 38px;
+        }
+        .header-title {
+            text-align: center;
+            flex-grow: 1;
+        }
+        .header-title h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin: 0;
+            position: relative;
+            display: inline-block;
+        }
+        .header-title h1 .tiny-heart {
+            font-size: 0.6em;
+            position: absolute;
+            top: -0.2em;
+            right: -0.2em;
+        }
+        .header-subtitle {
+            font-family: 'Quicksand', Arial, sans-serif;
+            color: #a67c52;
+            font-size: 1rem;
+            margin-top: 0.3rem;
+            margin-bottom: 0;
+            letter-spacing: 0.5px;
+        }
+        .header-curve {
+            height: 20px;
+            background: linear-gradient(135deg, #ffd6c1 60%, #ffe5d9 100%);
+            border-radius: 18px;
+            margin: 0 auto 1rem auto;
+            max-width: 800px;
+        }
+        .header-desc {
+            font-family: 'Quicksand', Arial, sans-serif;
+            color: #333;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 0.8rem;
+            padding: 0 1rem;
+        }
+        .header-love-quote {
+            font-family: 'Dancing Script', cursive;
+            color: #ff8c6b;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 0;
+            padding: 0 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header sama seperti index.html, dengan penyesuaian judul -->
+    <header>
+        <div class="header-art">
+            <span class="peach-blossom">
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+                    <ellipse cx="19" cy="19" rx="10" ry="16" fill="#ffd6c1"/>
+                    <ellipse cx="13" cy="15" rx="5" ry="8" fill="#ffe5d9"/>
+                    <ellipse cx="25" cy="15" rx="5" ry="8" fill="#ffe5d9"/>
+                    <circle cx="19" cy="19" r="3" fill="#ffbfae"/>
+                    <ellipse cx="19" cy="29" rx="4" ry="2" fill="#ffbfae" opacity="0.7"/>
+                    <ellipse cx="8" cy="30" rx="3" ry="1.5" fill="#b7e4c7" opacity="0.7" transform="rotate(-20 8 30)"/>
+                </svg>
+            </span>
+            <div class="header-title">
+                <h1>Our Memories Album <span class="tiny-heart">❤</span></h1>
+                <div class="header-subtitle">A Year of Love in Pictures</div>
+            </div>
+            <span class="peach-blossom">
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+                    <ellipse cx="19" cy="19" rx="10" ry="16" fill="#ffd6c1"/>
+                    <ellipse cx="13" cy="15" rx="5" ry="8" fill="#ffe5d9"/>
+                    <ellipse cx="25" cy="15" rx="5" ry="8" fill="#ffe5d9"/>
+                    <circle cx="19" cy="19" r="3" fill="#ffbfae"/>
+                    <ellipse cx="19" cy="29" rx="4" ry="2" fill="#ffbfae" opacity="0.7"/>
+                    <ellipse cx="30" cy="30" rx="3" ry="1.5" fill="#b7e4c7" opacity="0.7" transform="rotate(20 30 30)"/>
+                </svg>
+            </span>
+        </div>
+        <div class="header-curve"></div>
+        <p class="header-desc">A collection of our sweetest moments, from October 2024 to September 2025.</p>
+        <div class="header-love-quote">
+            “Every picture tells a love story, and ours is my favorite.”
+        </div>
+    </header>
+    <div class="album-gallery" id="albumGallery">
+        <!-- Photos will appear here -->
+    </div>
+    <button class="back-btn" onclick="window.location.href='main.html'">Back to Home</button>
+    <div id="lightbox" class="lightbox" style="display:none;">
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Memory Large">
+            <span id="lightbox-caption"></span>
+            <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close">&times;</button>
+        </div>
+    </div>
+    <script>
+        // Foto-foto dari Oktober 2024 sampai September 2025
+        const photos = [
+            {src: 'oktober.jpeg', caption: 'October 2024'},
+            {src: 'november.jpeg', caption: 'November 2024'},
+            {src: 'desember.jpeg', caption: 'December 2024'},
+            {src: 'januari.jpeg', caption: 'January 2025'},
+            {src: 'februari.jpeg', caption: 'February 2025'},
+            {src: 'maret.jpeg', caption: 'March 2025'},
+            {src: 'april.jpeg', caption: 'April 2025'},
+            {src: 'mei.jpeg', caption: 'May 2025'},
+            {src: 'juni.jpeg', caption: 'June 2025'},
+            {src: 'juli.jpeg', caption: 'July 2025'},
+            {src: 'agustus.jpeg', caption: 'August 2025'},
+            {src: 'september.jpeg', caption: 'September 2025'},
+        ];
+        const gallery = document.getElementById('albumGallery');
+        photos.forEach((photo, idx) => {
+            const div = document.createElement('div');
+            div.className = 'album-photo';
+            div.innerHTML = `<img src="${photo.src}" alt="Memory"><div class="caption">${photo.caption}</div>`;
+            // Tambahkan event click untuk lightbox
+            div.querySelector('img').onclick = function() {
+                showLightbox(photo.src, photo.caption);
+            };
+            gallery.appendChild(div);
+        });
+
+        // Lightbox logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+
+        function showLightbox(src, caption) {
+            lightboxImg.src = src;
+            lightboxCaption.textContent = caption;
+            lightbox.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        lightboxCloseBtn.onclick = closeLightbox;
+        lightbox.onclick = function(e) {
+            if (e.target === lightbox) closeLightbox();
+        };
+        document.addEventListener('keydown', function(e) {
+            if (lightbox.style.display === 'flex' && (e.key === 'Escape' || e.key === 'Esc')) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>

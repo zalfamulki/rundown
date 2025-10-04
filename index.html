@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ffe5d9 0%, #ffbfae 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .landing-container {
+            background: #fff7f0cc;
+            border-radius: 28px;
+            box-shadow: 0 8px 32px #ffbfae44;
+            padding: 2.5rem 2rem 2.2rem 2rem;
+            text-align: center;
+            position: relative;
+            max-width: 350px;
+        }
+        .landing-heart {
+            font-size: 2.5rem;
+            color: #ffbfae;
+            margin-bottom: 0.7rem;
+            animation: heartBeat 1.5s infinite;
+        }
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1);}
+            20% { transform: scale(1.2);}
+            40% { transform: scale(1);}
+        }
+        .landing-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.1rem;
+            color: #ff8c6b;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        .landing-desc {
+            font-family: 'Quicksand', Arial, sans-serif;
+            color: #a67c52;
+            font-size: 1.1rem;
+            margin-bottom: 2.2rem;
+        }
+        .open-btn {
+            font-family: 'Poppins', 'Quicksand', Arial, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(90deg, #ff8c6b 0%, #ffbfae 100%);
+            border: none;
+            border-radius: 16px;
+            padding: 0.7rem 2.2rem;
+            box-shadow: 0 4px 16px #ffbfae55, 0 2px 8px #fff7f0cc;
+            cursor: pointer;
+            transition: background 0.18s, transform 0.13s, box-shadow 0.18s;
+            letter-spacing: 1px;
+            outline: none;
+        }
+        .open-btn:hover {
+            background: linear-gradient(90deg, #ffbfae 0%, #ff8c6b 100%);
+            color: #fff7f0;
+            box-shadow: 0 8px 32px #ff8c6b55, 0 2px 8px #fff7f0cc;
+            transform: scale(1.04);
+        }
+        /* Dekorasi background */
+        .decor-heart {
+            position: absolute;
+            font-size: 2.2rem;
+            color: #fff;
+            opacity: 0.13;
+            text-shadow: 0 2px 16px #ffbfae, 0 0 24px #ff8c6b;
+            pointer-events: none;
+        }
+        .decor-heart1 { left: -30px; top: 10px; }
+        .decor-heart2 { right: -25px; bottom: 20px; font-size: 2.7rem;}
+        .decor-flower {
+            position: absolute;
+            font-size: 1.7rem;
+            color: #ffd6c1;
+            opacity: 0.13;
+            filter: blur(0.5px);
+            pointer-events: none;
+        }
+        .decor-flower1 { right: 10px; top: -18px; }
+        .decor-flower2 { left: 12px; bottom: -18px; }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <span class="decor-heart decor-heart1">❤</span>
+        <span class="decor-heart decor-heart2">❤</span>
+        <span class="decor-flower decor-flower1">🌸</span>
+        <span class="decor-flower decor-flower2">🌸</span>
+        <div class="landing-heart">❤</div>
+        <div class="landing-title">There's something for you</div>
+        <div class="landing-desc">
+            A little surprise, made with love.<br>
+            Are you ready to open it?
+        </div>
+     <button class="open-btn" onclick="window.location.href='main.html'">Open</button>
+
+    </div>
+</body>
+</html>
